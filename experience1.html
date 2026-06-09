@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAR · Expérience 1 — Le Device</title>
+
+  <!--
+    ==========================================
+    LIGNE LA PLUS IMPORTANTE DU FICHIER
+    On charge la librairie model-viewer de Google.
+    C'est elle qui fait tout le travail de la 3D et de l'AR.
+    On n'installe rien : on la charge directement depuis internet (CDN).
+    ==========================================
+  -->
+  <script
+    type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0f0f1a;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;   /* les éléments s'empilent verticalement */
+      align-items: center;       /* centrés horizontalement */
+      min-height: 100vh;
+    }
+
+    /* Barre du haut avec le numéro d'expérience */
+    .topbar {
+      width: 100%;
+      padding: 14px 20px 8px;
+      text-align: center;
+      border-bottom: 1px solid #ffffff10;
+    }
+    .topbar a {
+      color: #6c63ff;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+    .topbar h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #6c63ff, #3ecfcf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Badge coloré sous le titre */
+    .badge {
+      margin: 10px auto;
+      display: inline-block;
+      background: linear-gradient(135deg, #6c63ff, #3ecfcf);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /*
+      LE COMPOSANT PRINCIPAL : model-viewer
+      C'est une balise HTML custom créée par Google.
+      Elle affiche l'objet 3D ET gère la réalité augmentée.
+      width/height définissent sa taille sur la page.
+    */
+    model-viewer {
+      width: 100vw;       /* 100% de la largeur de l'écran */
+      height: 62vh;       /* 62% de la hauteur de l'écran */
+      background: transparent;
+    }
+
+    /* Carte d'information sous le viewer */
+    .card {
+      background: #1a1a2e;
+      border: 1px solid #6c63ff33;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin: 8px 16px;
+      max-width: 480px;
+      width: calc(100% - 32px);
+    }
+    .card h2 { font-size: 0.95rem; color: #9d94ff; margin-bottom: 6px; }
+    .card p  { font-size: 0.8rem; color: #bbb; line-height: 1.6; }
+
+    /* Astuce en bas de page */
+    .tip {
+      background: #6c63ff18;
+      border-left: 3px solid #6c63ff;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin: 8px 16px 24px;
+      font-size: 0.78rem;
+      color: #aaa;
+      max-width: 480px;
+      width: calc(100% - 32px);
+      line-height: 1.5;
+    }
+    .tip strong { color: #9d94ff; }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de navigation -->
+  <div class="topbar">
+    <a href="index.html">← Retour aux expériences</a>
+    <h1>Expérience 1 — Le Device</h1>
+  </div>
+
+  <div class="badge">📱 Le point de départ du web</div>
+
+  <!--
+    ==========================================
+    LA BALISE model-viewer — EXPLICATIONS DÉTAILLÉES
+
+    src="..."          → chemin vers le fichier 3D (.glb)
+                         Ici on utilise un modèle hébergé par Google
+    ar                 → active le mode réalité augmentée
+    ar-modes="..."     → méthodes AR selon l'appareil :
+                           webxr      = Android Chrome (le plus complet)
+                           scene-viewer = Android via Google AR
+                           quick-look = iPhone / iPad
+    auto-rotate        → l'objet tourne automatiquement
+    camera-controls    → l'utilisateur peut tourner l'objet avec les doigts
+    shadow-intensity   → intensité de l'ombre sous l'objet (0 = pas d'ombre)
+    exposure           → luminosité de la scène
+    alt="..."          → description textuelle (accessibilité)
+    ==========================================
+  -->
+  <model-viewer
+    src="https://modelviewer.dev/shared-assets/models/DisplayCabinet.glb"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    auto-rotate
+    camera-controls
+    shadow-intensity="1"
+    exposure="1.2"
+    alt="Une vitrine 3D représentant un objet digital">
+  </model-viewer>
+
+  <div class="card">
+    <h2>📱 Le Device — La porte d'entrée du web</h2>
+    <p>
+      Tout commence par un device. Ordinateur, smartphone, tablette…
+      C'est le point de contact entre l'utilisateur et le web.
+      En WebAR, ce device devient lui-même un objet que l'on explore en 3D.
+    </p>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Comment activer l'AR :</strong><br>
+    Sur Android → appuie sur l'icône AR en bas à droite du viewer.<br>
+    Sur iPhone → même bouton, puis "Voir en AR".<br>
+    Pointe ta caméra vers le sol et pose l'objet dans ta pièce !
+  </div>
+
+</body>
+</html>

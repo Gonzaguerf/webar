@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- On déclare que c'est du HTML en français -->
+  <meta charset="UTF-8" />
+  <!-- Indispensable pour que le site soit lisible sur mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAR — Learning Lab</title>
+  <style>
+    /* Réinitialisation des marges par défaut du navigateur */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a14;       /* fond sombre */
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+    }
+
+    header { text-align: center; margin-bottom: 28px; }
+
+    /* Titre dégradé coloré */
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #6c63ff, #3ecfcf, #ff6b9d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p { color: #888; font-size: 0.9rem; margin-top: 8px; }
+
+    /* Boîte d'instruction en haut */
+    .intro {
+      text-align: center;
+      background: #ffffff08;
+      border: 1px solid #ffffff15;
+      border-radius: 12px;
+      padding: 12px 16px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      font-size: 0.82rem;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    /* Conteneur des 3 cartes */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Style commun à toutes les cartes */
+    .card {
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;  /* supprime le soulignement des liens */
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    /* Légère animation au survol */
+    .card:hover { transform: translateY(-3px); }
+
+    /* Couleurs spécifiques à chaque carte */
+    .card-1 {
+      background: linear-gradient(135deg, #1a1040, #2d1b6e);
+      border: 1px solid #6c63ff55;
+      box-shadow: 0 4px 30px #6c63ff22;
+    }
+    .card-2 {
+      background: linear-gradient(135deg, #1a0820, #4a1030);
+      border: 1px solid #ff6b9d55;
+      box-shadow: 0 4px 30px #ff6b9d22;
+    }
+    .card-3 {
+      background: linear-gradient(135deg, #021020, #053040);
+      border: 1px solid #00d2ff55;
+      box-shadow: 0 4px 30px #00d2ff22;
+    }
+
+    .icon { font-size: 2.4rem; flex-shrink: 0; }
+
+    .card-text h2 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+    .card-1 .card-text h2 { color: #9d94ff; }
+    .card-2 .card-text h2 { color: #ff9dc0; }
+    .card-3 .card-text h2 { color: #00d2ff; }
+
+    .card-text p { font-size: 0.75rem; color: #999; line-height: 1.4; }
+
+    .arrow { margin-left: auto; font-size: 1.3rem; opacity: 0.4; }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      color: #333;
+      font-size: 0.72rem;
+    }
+    .footer span { color: #6c63ff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>WebAR</h1>
+    <p>Learning Lab · Le web en 3D</p>
+  </header>
+
+  <!-- Instruction simple pour l'utilisateur -->
+  <div class="intro">
+    👇 Choisis une expérience, puis appuie sur le bouton
+    <strong style="color:white">AR</strong> dans le viewer pour la vivre
+    en réalité augmentée depuis ton téléphone.
+  </div>
+
+  <div class="cards">
+
+    <!-- Chaque <a> est un lien vers une expérience -->
+    <a class="card card-1" href="experience1.html">
+      <div class="icon">📱</div>
+      <div class="card-text">
+        <h2>Expérience 1 — Le Device</h2>
+        <p>Explore un objet digital en 3D dans ton espace réel.</p>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card card-2" href="experience2.html">
+      <div class="icon">🧑‍🚀</div>
+      <div class="card-text">
+        <h2>Expérience 2 — L'Avatar</h2>
+        <p>Fais apparaître un personnage 3D dans ta pièce.</p>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card card-3" href="experience3.html">
+      <div class="icon">🔮</div>
+      <div class="card-text">
+        <h2>Expérience 3 — Le Futur</h2>
+        <p>Découvre le web de demain avec une sphère réfléchissante.</p>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    Fait avec <span>model-viewer</span> by Google · GitHub Pages
+  </div>
+
+</body>
+</html>

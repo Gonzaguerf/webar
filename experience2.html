@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAR · Expérience 2 — L'Avatar</title>
+
+  <!-- Même librairie que l'expérience 1 — toujours nécessaire -->
+  <script
+    type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0812;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      width: 100%;
+      padding: 14px 20px 8px;
+      text-align: center;
+      border-bottom: 1px solid #ffffff10;
+    }
+    .topbar a { color: #ff6b9d; font-size: 0.8rem; text-decoration: none; }
+    .topbar h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      margin: 10px auto;
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    model-viewer {
+      width: 100vw;
+      height: 62vh;
+      background: transparent;
+    }
+
+    .card {
+      background: #1a0e20;
+      border: 1px solid #ff6b9d33;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin: 8px 16px;
+      max-width: 480px;
+      width: calc(100% - 32px);
+    }
+    .card h2 { font-size: 0.95rem; color: #ff9dc0; margin-bottom: 6px; }
+    .card p  { font-size: 0.8rem; color: #bbb; line-height: 1.6; }
+
+    .tip {
+      background: #ff6b9d18;
+      border-left: 3px solid #ff6b9d;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin: 8px 16px 24px;
+      font-size: 0.78rem;
+      color: #aaa;
+      max-width: 480px;
+      width: calc(100% - 32px);
+      line-height: 1.5;
+    }
+    .tip strong { color: #ff9dc0; }
+
+    /*
+      ANIMATION SPÉCIALE pour cette expérience :
+      Un petit badge "animé" qui pulse pour attirer l'attention
+    */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ff6b9d22;
+      border: 1px solid #ff6b9d55;
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      color: #ff9dc0;
+      margin: 6px auto 0;
+    }
+    /* Petit cercle qui clignote */
+    .dot {
+      width: 7px; height: 7px;
+      background: #ff6b9d;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;  /* animation infinie */
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html">← Retour aux expériences</a>
+    <h1>Expérience 2 — L'Avatar</h1>
+  </div>
+
+  <div class="badge">🧑‍🚀 L'humain dans le digital</div>
+
+  <!--
+    DIFFÉRENCE PAR RAPPORT À L'EXPÉRIENCE 1 :
+    On a ajouté l'attribut "animation-name" pour jouer
+    une animation intégrée dans le fichier .glb.
+    L'astronaute a une animation de flottaison.
+    Si ton objet n'a pas d'animation, supprime simplement cette ligne.
+  -->
+  <model-viewer
+    src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    auto-rotate
+    camera-controls
+    shadow-intensity="1"
+    exposure="1"
+    animation-name="Floating"
+    autoplay
+    alt="Un astronaute 3D animé qui flotte">
+  </model-viewer>
+
+  <div class="live-badge">
+    <div class="dot"></div>
+    Animé en temps réel
+  </div>
+
+  <div class="card">
+    <h2>🧑‍🚀 L'Avatar — L'humain dans le digital</h2>
+    <p>
+      Sur le web, chaque utilisateur a une représentation numérique :
+      un pseudo, une photo de profil, un personnage dans un jeu.
+      La WebAR pousse cette idée plus loin — ton avatar sort de l'écran
+      et entre dans ton espace réel.
+    </p>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Astuce :</strong><br>
+    Fais apparaître l'astronaute dans la salle de classe.
+    Il flotte et s'anime en temps réel, même en AR !
+    Sur Android, utilise le mode "Scene Viewer" pour le meilleur résultat.
+  </div>
+
+</body>
+</html>

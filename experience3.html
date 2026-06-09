@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAR · Expérience 3 — Le Futur</title>
+
+  <script
+    type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #020d18;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      width: 100%;
+      padding: 14px 20px 8px;
+      text-align: center;
+      border-bottom: 1px solid #ffffff10;
+    }
+    .topbar a { color: #00d2ff; font-size: 0.8rem; text-decoration: none; }
+    .topbar h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #00d2ff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      margin: 10px auto;
+      display: inline-block;
+      background: linear-gradient(135deg, #00d2ff, #00ff88);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    model-viewer {
+      width: 100vw;
+      height: 55vh;
+      background: transparent;
+    }
+
+    /*
+      STATS : 3 chiffres clés affichés en grille
+      flex avec gap = espacement automatique entre les éléments
+    */
+    .stats {
+      display: flex;
+      gap: 10px;
+      margin: 8px 16px;
+      max-width: 480px;
+      width: calc(100% - 32px);
+    }
+    .stat {
+      flex: 1;                    /* chaque stat prend 1/3 de l'espace */
+      background: #0a1e28;
+      border: 1px solid #00ff8833;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #00ff88;
+    }
+    .stat span { font-size: 0.68rem; color: #666; }
+
+    .card {
+      background: #0a1a22;
+      border: 1px solid #00d2ff33;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin: 8px 16px;
+      max-width: 480px;
+      width: calc(100% - 32px);
+    }
+    .card h2 { font-size: 0.95rem; color: #00d2ff; margin-bottom: 6px; }
+    .card p  { font-size: 0.8rem; color: #bbb; line-height: 1.6; }
+
+    .tip {
+      background: #00d2ff18;
+      border-left: 3px solid #00d2ff;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin: 8px 16px 24px;
+      font-size: 0.78rem;
+      color: #aaa;
+      max-width: 480px;
+      width: calc(100% - 32px);
+      line-height: 1.5;
+    }
+    .tip strong { color: #00d2ff; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html">← Retour aux expériences</a>
+    <h1>Expérience 3 — Le Futur</h1>
+  </div>
+
+  <div class="badge">🔮 Le web de demain</div>
+
+  <!--
+    DIFFÉRENCE PAR RAPPORT AUX EXPÉRIENCES 1 ET 2 :
+    - rotation-per-second : vitesse de rotation (ici 40deg par seconde)
+    - environment-image="neutral" : éclairage neutre pour mieux voir les reflets
+    - exposure="1.8" : plus lumineux pour révéler la surface réfléchissante
+    La sphère réfléchit l'environnement réel en AR — effet très impressionnant.
+  -->
+  <model-viewer
+    src="https://modelviewer.dev/shared-assets/models/reflective-sphere.glb"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    auto-rotate
+    rotation-per-second="40deg"
+    camera-controls
+    shadow-intensity="0.5"
+    exposure="1.8"
+    environment-image="neutral"
+    alt="Une sphère réfléchissante représentant le futur du web">
+  </model-viewer>
+
+  <!-- 3 statistiques réelles sur la WebAR -->
+  <div class="stats">
+    <div class="stat">
+      <strong>2019</strong>
+      <span>Naissance WebAR</span>
+    </div>
+    <div class="stat">
+      <strong>×4</strong>
+      <span>Croissance du marché</span>
+    </div>
+    <div class="stat">
+      <strong>50Md$</strong>
+      <span>Estimés en 2027</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔮 Le Futur — Le web sort de l'écran</h2>
+    <p>
+      Avec l'Apple Vision Pro, les lunettes Meta et la norme WebXR,
+      les interfaces web vont envahir notre espace physique.
+      Cette sphère réfléchit ton environnement réel en AR :
+      c'est exactement ce que fera le web dans 5 ans.
+    </p>
+  </div>
+
+  <div class="tip">
+    <strong>💡 L'effet waouh :</strong><br>
+    Active l'AR et pose la sphère dans la pièce.
+    Observe comment elle reflète les murs, la lumière et les personnes autour.
+    Ce n'est pas un effet spécial — c'est le rendu 3D en temps réel.
+  </div>
+
+</body>
+</html>
